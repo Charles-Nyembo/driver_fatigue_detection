@@ -2,43 +2,55 @@
 
 ## 🚗 Présentation
 
-**Driver Fatigue Detection** est un système intelligent de surveillance du conducteur conçu pour détecter les signes de fatigue et de somnolence en temps réel à l'aide de l'Intelligence Artificielle et de la vision par ordinateur.
+**Driver Fatigue Detection** est un système de détection de fatigue du conducteur développé en Python à l'aide de techniques de vision par ordinateur et d'intelligence artificielle.
 
-L'objectif principal du projet est de contribuer à la réduction des accidents de la route causés par l'endormissement ou la baisse de vigilance des conducteurs. Le système analyse en continu les caractéristiques du visage à travers une caméra et génère des alertes lorsque des signes de fatigue sont détectés.
+Le projet vise à surveiller en temps réel l'état de vigilance d'un conducteur à partir d'un flux vidéo provenant d'une webcam ou d'une caméra embarquée. Grâce à l'analyse des yeux, du visage et de certains indicateurs comportementaux, le système peut détecter les signes de fatigue et générer des alertes préventives.
 
----
-
-## 🎯 Fonctionnalités
-
-- Détection du visage en temps réel
-- Suivi des yeux et du clignement
-- Analyse du niveau d'ouverture des yeux
-- Détection de somnolence et de fatigue
-- Alerte sonore en cas de fatigue détectée
-- Surveillance continue via webcam
-- Affichage des informations en temps réel
+> ⚠️ Ce projet est actuellement en phase de démonstration et de développement. Certaines fonctionnalités sont encore en cours d'amélioration.
 
 ---
 
-## 🛠 Technologies utilisées
+## 🎯 Objectifs
 
-### Langages
-- Python 3.x
+- Réduire les risques d'accidents liés à la somnolence.
+- Développer une solution de surveillance intelligente à faible coût.
+- Expérimenter les technologies de Computer Vision appliquées à la sécurité routière.
+- Servir de projet pédagogique en Intelligence Artificielle et traitement d'images.
+
+---
+
+## ✨ Fonctionnalités actuelles
+
+- Détection du visage en temps réel.
+- Analyse visuelle du conducteur.
+- Surveillance continue via webcam.
+- Interface graphique superposée au flux caméra.
+- Affichage des points de repère faciaux.
+- Génération de journaux d'exécution (logs).
+- Architecture modulaire facilitant les évolutions futures.
+
+---
+
+## 🛠️ Technologies utilisées
+
+### Langage
+
+- Python
 
 ### Bibliothèques principales
+
 - OpenCV
 - NumPy
 - dlib
 - SciPy
-- imutils
-- playsound
 
-### Concepts d'IA et Vision par Ordinateur
+### Domaines couverts
+
 - Computer Vision
 - Facial Landmark Detection
-- Eye Aspect Ratio (EAR)
-- Traitement d'images en temps réel
-- Détection comportementale
+- Traitement vidéo temps réel
+- Détection de fatigue
+- Intelligence Artificielle appliquée
 
 ---
 
@@ -47,55 +59,40 @@ L'objectif principal du projet est de contribuer à la réduction des accidents 
 ```text {preview="false"}
 driver_fatigue_detection/
 │
-├── dataset/
-├── models/
-├── src/
-│   ├── detector.py
-│   ├── fatigue_monitor.py
-│   ├── utils.py
-│   └── alarm.py
+├── core/
+├── utils/
+├── visualization/
+├── tests/
+├── fatigue_env/
 │
-├── assets/
-│   ├── images/
-│   └── sounds/
-│
+├── main.py
 ├── requirements.txt
 ├── LICENSE
+│
+├── fatigue_detection_*.log
 └── README.md
 ```
+
+### Description des modules
+
+- **core/** : logique principale de détection.
+- **utils/** : fonctions utilitaires et outils de support.
+- **visualization/** : gestion de l'interface graphique et affichage des informations.
+- **tests/** : scripts de test et validation.
+- **main.py** : point d'entrée principal du projet.
 
 ---
 
 ## ⚙️ Installation
 
-### 1. Cloner le dépôt
+### Cloner le projet
 
 ```bash {preview="false"}
-git clone https://github.com/Chales-Nyembo/driver_fatigue_detection.git
+git clone https://github.com/Charles-Nyembo/driver_fatigue_detection.git
 cd driver_fatigue_detection
 ```
 
-### 2. Créer un environnement virtuel
-
-```bash {preview="false"}
-python -m venv venv
-```
-
-### 3. Activer l'environnement
-
-#### Windows
-
-```bash {preview="false"}
-venv\Scripts\activate
-```
-
-#### Linux / macOS
-
-```bash {preview="false"}
-source venv/bin/activate
-```
-
-### 4. Installer les dépendances
+### Installer les dépendances
 
 ```bash {preview="false"}
 pip install -r requirements.txt
@@ -103,49 +100,40 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Exécution
-
-Lancer l'application :
+## ▶️ Lancement
 
 ```bash {preview="false"}
-python src/fatigue_monitor.py
+python main.py
 ```
 
-Le programme ouvrira automatiquement la webcam et commencera à analyser l'état du conducteur en temps réel.
+Le programme démarre la caméra et initie les composants de surveillance du conducteur.
 
 ---
 
-## 🧠 Principe de fonctionnement
+## 📈 État du projet
 
-Le système :
+Le projet est actuellement présenté comme une démonstration fonctionnelle en cours de finalisation.
 
-1. Capture les images provenant de la webcam.
-2. Détecte le visage du conducteur.
-3. Localise les points caractéristiques des yeux.
-4. Calcule l'**Eye Aspect Ratio (EAR)**.
-5. Mesure la durée de fermeture des yeux.
-6. Déclenche une alarme lorsqu'un seuil critique est atteint.
+Les travaux futurs peuvent inclure :
 
----
-
-## 🚨 Cas d'utilisation
-
-- Prévention des accidents routiers
-- Véhicules de transport public
-- Entreprises de logistique
-- Systèmes d'assistance à la conduite
-- Recherche académique en IA et Vision par Ordinateur
+- Détection de bâillements.
+- Analyse de la pose de la tête.
+- Détection de distractions.
+- Alertes vocales avancées.
+- Intégration sur Raspberry Pi.
+- Déploiement embarqué.
+- Tableau de bord statistique.
 
 ---
 
-## 📊 Perspectives d'amélioration
+## 📝 Journalisation
 
-- Détection des bâillements
-- Analyse de la position de la tête
-- Reconnaissance des distractions
-- Intégration avec Raspberry Pi
-- Application mobile de surveillance
-- Tableau de bord analytique
+Le système génère automatiquement des fichiers de logs permettant :
+
+- le suivi de l'exécution ;
+- l'analyse des événements détectés ;
+- le débogage du système ;
+- le contrôle des performances.
 
 ---
 
@@ -153,12 +141,10 @@ Le système :
 
 Les contributions sont les bienvenues.
 
-Pour contribuer :
-
-1. Forker le projet
-2. Créer une branche de fonctionnalité
-3. Effectuer les modifications
-4. Soumettre une Pull Request
+1. Fork du dépôt
+2. Création d'une branche
+3. Développement des modifications
+4. Soumission d'une Pull Request
 
 ---
 
@@ -166,10 +152,10 @@ Pour contribuer :
 
 **Charles Nyembo**
 
-AI Engineer, développeur logiciel, passionné d'Intelligence Artificielle et des sciences cognitives.
+Ingénieur en Intelligence Artificielle, développeur logiciel et entrepreneur technologique.
 
 ---
 
 ## 🌍 Vision
 
-Créer des solutions intelligentes utilisant l'Intelligence Artificielle pour améliorer la sécurité routière et contribuer au développement technologique en Afrique.
+Mettre l'Intelligence Artificielle au service de la sécurité routière en développant des solutions accessibles, performantes et adaptées aux contextes africains.
